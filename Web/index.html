@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>暮光之爪 ‧ 貓咪時光屋 Twilight Paws Café</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --------------------------------------------------
+           1. CSS 變數與基礎設定 (Japandi 日式北歐調色彩)
+           -------------------------------------------------- */
+        :root {
+            --bg-cream: #F8F5F0;        /* 柔和米白 */
+            --bg-card: #FFFFFF;         /* 純白卡片 */
+            --color-wood: #D8C3A5;      /* 溫暖木質調 */
+            --color-wood-dark: #B59B78; /* 深木質 */
+            --color-twilight: #4A3E56;  /* 暮光紫 (品牌主色) */
+            --color-twilight-light: #6B5B7B;
+            --color-text: #332E38;      /* 主要文字 */
+            --color-muted: #736B79;     /* 次要文字 */
+            --color-accent: #E8A87C;    /* 肉墊粉橘Accent */
+            
+            --font-heading: 'Noto Serif TC', serif;
+            --font-body: 'Noto Sans TC', sans-serif;
+            
+            --shadow-soft: 0 10px 30px rgba(74, 62, 86, 0.05);
+            --radius-main: 16px;
+            --radius-btn: 50px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-cream);
+            color: var(--color-text);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* --------------------------------------------------
+           2. 導覽列 (Header & Navigation)
+           -------------------------------------------------- */
+        .header {
+            position: sticky;
+            top: 0;
+            background-color: rgba(248, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(216, 195, 165, 0.3);
+            padding: 16px 0;
+        }
+
+        .header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-title {
+            font-family: var(--font-heading);
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--color-twilight);
+            letter-spacing: 1px;
+        }
+
+        .logo-subtitle {
+            font-size: 0.75rem;
+            color: var(--color-muted);
+            display: block;
+        }
+
+        .nav-list {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--color-text);
+            position: relative;
+            padding: 4px 0;
+        }
+
+        .nav-link.active,
+        .nav-link:hover {
+            color: var(--color-twilight);
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: var(--color-twilight);
+            border-radius: 2px;
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--color-twilight);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: var(--color-twilight);
+            color: #FFFFFF;
+            padding: 10px 24px;
+            border-radius: var(--radius-btn);
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 2px solid var(--color-twilight);
+            cursor: pointer;
+            display: inline-block;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-twilight-light);
+            border-color: var(--color-twilight-light);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(74, 62, 86, 0.2);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--color-twilight);
+            padding: 10px 24px;
+            border-radius: var(--radius-btn);
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 2px solid var(--color-wood);
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--color-wood);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+        }
+
+        /* --------------------------------------------------
+           3. 首頁英雄區 (Hero Section)
+           -------------------------------------------------- */
+        .hero {
+            padding: 90px 0 70px;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background-color: rgba(216, 195, 165, 0.3);
+            color: var(--color-twilight);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: 2.6rem;
+            line-height: 1.35;
+            color: var(--color-twilight);
+            margin-bottom: 20px;
+        }
+
+        .hero-desc {
+            font-size: 1.05rem;
+            color: var(--color-muted);
+            margin-bottom: 36px;
+            max-width: 520px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 16px;
+        }
+
+        .hero-card-img {
+            width: 100%;
+            height: 420px;
+            object-fit: cover;
+            border-radius: var(--radius-main);
+            box-shadow: var(--shadow-soft);
+            border: 8px solid #FFFFFF;
+            transition: transform 0.3s ease;
+        }
+        .hero-card-img:hover {
+            transform: scale(1.02);
+        }
+        .feature-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        /* --------------------------------------------------
+           4. 品牌特色 (Features Section)
+           -------------------------------------------------- */
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        .section-subtitle {
+            color: var(--color-wood-dark);
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--color-twilight);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-card);
+            padding: 36px 28px;
+            border-radius: var(--radius-main);
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(216, 195, 165, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .feature-icon {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .feature-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--color-twilight);
+            margin-bottom: 12px;
+        }
+
+        .feature-desc {
+            font-size: 0.95rem;
+            color: var(--color-muted);
+            line-height: 1.7;
+        }
+
+        /* --------------------------------------------------
+           5. 職人菜單與過濾標籤 (Interactive Menu Section)
+           -------------------------------------------------- */
+        .menu-section {
+            background-color: #F1ECE4;
+        }
+
+        .tab-container {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background-color: transparent;
+            border: 1px solid var(--color-wood-dark);
+            color: var(--color-text);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active,
+        .tab-btn:hover {
+            background-color: var(--color-twilight);
+            color: #FFFFFF;
+            border-color: var(--color-twilight);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .menu-item {
+            background-color: var(--bg-card);
+            padding: 20px 24px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+        }
+
+        .menu-item.hidden {
+            display: none;
+        }
+
+        .menu-name {
+            font-weight: 700;
+            color: var(--color-text);
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+        }
+
+        .menu-desc {
+            font-size: 0.85rem;
+            color: var(--color-muted);
+        }
+
+        .menu-price {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--color-twilight);
+            font-size: 1.1rem;
+        }
+
+        .menu-policy {
+            background-color: rgba(74, 62, 86, 0.05);
+            border-left: 4px solid var(--color-twilight);
+            padding: 20px 24px;
+            border-radius: 0 12px 12px 0;
+            font-size: 0.95rem;
+            color: var(--color-text);
+        }
+
+        /* --------------------------------------------------
+           6. 入店相處守則 (Rules Section)
+           -------------------------------------------------- */
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .rule-card {
+            background-color: var(--bg-card);
+            padding: 24px;
+            border-radius: var(--radius-main);
+            text-align: center;
+            border: 1px solid rgba(216, 195, 165, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .rule-card:hover {
+            box-shadow: 0 8px 20px rgba(74, 62, 86, 0.08);
+            border-color: var(--color-wood-dark);
+        }
+
+        .rule-number {
+            width: 36px;
+            height: 36px;
+            background-color: var(--color-wood);
+            color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin: 0 auto 16px;
+        }
+
+        .rule-title {
+            font-weight: 700;
+            color: var(--color-twilight);
+            margin-bottom: 8px;
+        }
+
+        .rule-desc {
+            font-size: 0.88rem;
+            color: var(--color-muted);
+        }
+
+        /* --------------------------------------------------
+           7. 門市資訊與 Google 地圖 (Info & Google Maps)
+           -------------------------------------------------- */
+        .info-section {
+            background-color: var(--color-twilight);
+            color: #FFFFFF;
+        }
+
+        .info-section .section-title {
+            color: #FFFFFF;
+        }
+
+        .info-section .section-subtitle {
+            color: var(--color-wood);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .info-list {
+            margin-top: 20px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 18px;
+            font-size: 0.95rem;
+            color: #E2DCDE;
+        }
+
+        .info-label {
+            font-weight: 700;
+            color: var(--color-wood);
+            min-width: 80px;
+        }
+
+        .map-wrapper {
+            background-color: rgba(255, 255, 255, 0.06);
+            border-radius: var(--radius-main);
+            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .map-iframe-container {
+            width: 100%;
+            height: 300px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .map-iframe-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .map-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: space-between;
+        }
+
+        .map-btn {
+            flex: 1;
+            background-color: var(--color-wood);
+            color: var(--color-twilight);
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            text-align: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .map-btn:hover {
+            background-color: #EFE9DF;
+            transform: translateY(-2px);
+        }
+
+        .reservation-cta-box {
+            grid-column: 1 / -1;
+            background-color: rgba(216, 195, 165, 0.12);
+            border: 1px solid var(--color-wood);
+            padding: 32px;
+            border-radius: var(--radius-main);
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .reservation-cta-box h3 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            color: #FFFFFF;
+            margin-bottom: 8px;
+        }
+
+        .reservation-cta-box p {
+            color: #D1C8CE;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* --------------------------------------------------
+           8. 預約 Modal 彈窗樣式
+           -------------------------------------------------- */
+        .modal-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background-color: var(--bg-cream);
+            width: 90%;
+            max-width: 500px;
+            border-radius: var(--radius-main);
+            padding: 32px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.3s ease;
+        }
+
+        .modal-backdrop.active .modal-content {
+            transform: translateY(0);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--color-muted);
+        }
+
+        .modal-title {
+            font-family: var(--font-heading);
+            color: var(--color-twilight);
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--color-text);
+            margin-bottom: 6px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--color-wood-dark);
+            background-color: #FFFFFF;
+            font-family: inherit;
+            font-size: 0.95rem;
+        }
+
+        .form-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.85rem;
+            color: var(--color-muted);
+            margin-top: 10px;
+        }
+
+        .form-checkbox input {
+            margin-top: 3px;
+        }
+
+        /* --------------------------------------------------
+           9. 返回頂部按鈕 & Footer
+           -------------------------------------------------- */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 48px;
+            height: 48px;
+            background-color: var(--color-twilight);
+            color: #FFFFFF;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 900;
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .footer {
+            background-color: #382F42;
+            color: #A095A6;
+            padding: 30px 0 80px;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+
+        /* --------------------------------------------------
+           10. RWD 手機版優化 (Media Query: Max-width 768px)
+           -------------------------------------------------- */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 40px 0 30px;
+            }
+            .hero-title {
+                font-size: 1.8rem;
+                line-height: 1.4;
+            }
+            .hero-desc {
+                font-size: 0.95rem;
+                margin-bottom: 24px;
+            }
+            .hero-card-img {
+                height: 260px;
+            }
+
+            .mobile-toggle { 
+                display: block; 
+            }
+
+            .nav-list {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--bg-cream);
+                flex-direction: column;
+                padding: 20px 0;
+                box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+                display: none;
+            }
+            .nav-list.active {
+                display: flex;
+            }
+
+            /* 菜單分類標籤轉為橫向滑動 Chips */
+            .tab-container {
+                justify-content: flex-start;
+                overflow-x: auto;
+                white-space: nowrap;
+                padding-bottom: 8px;
+                -webkit-overflow-scrolling: touch;
+            }
+            .tab-container::-webkit-scrollbar {
+                display: none;
+            }
+            .tab-btn {
+                flex: 0 0 auto;
+                padding: 8px 16px;
+                font-size: 0.85rem;
+            }
+
+            .hero-grid, .features-grid, .info-grid, .menu-grid, .rules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .map-iframe-container {
+                height: 240px;
+            }
+
+            .map-actions { 
+                flex-direction: column; 
+            }
+
+            /* 手機版 Bottom Sheet 彈窗 */
+            .modal-content {
+                width: 100%;
+                max-width: 100%;
+                border-radius: 20px 20px 0 0;
+                position: fixed;
+                bottom: 0;
+                padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+                transform: translateY(100%);
+            }
+            .modal-backdrop.active .modal-content {
+                transform: translateY(0);
+            }
+
+            /* 手機端 Sticky Bottom Bar */
+            .mobile-sticky-bar {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                width: 100%;
+                background-color: rgba(74, 62, 86, 0.96);
+                backdrop-filter: blur(10px);
+                padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+                display: flex;
+                gap: 12px;
+                z-index: 999;
+                box-shadow: 0 -4px 16px rgba(0,0,0,0.15);
+            }
+            .btn-sticky {
+                flex: 1;
+                padding: 12px;
+                font-size: 0.9rem;
+                font-weight: 700;
+                text-align: center;
+                border-radius: 25px;
+                border: none;
+                cursor: pointer;
+                text-decoration: none;
+            }
+            .btn-sticky-primary {
+                background-color: var(--color-wood);
+                color: var(--color-twilight);
+            }
+            .btn-sticky-secondary {
+                background-color: rgba(255, 255, 255, 0.15);
+                color: #FFFFFF;
+            }
+
+            .back-to-top {
+                bottom: 80px;
+                right: 20px;
+                width: 42px;
+                height: 42px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. 導覽列 -->
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">
+                <span style="font-size: 1.8rem;">🐾</span>
+                <div>
+                    <span class="logo-title">暮光之爪</span>
+                    <span class="logo-subtitle">Twilight Paws Café 貓咪時光屋</span>
+                </div>
+            </a>
+            <button class="mobile-toggle" id="mobileToggle" aria-label="切換導覽選單">☰</button>
+            <nav>
+                <ul class="nav-list" id="navList">
+                    <li><a href="#about" class="nav-link">品牌理念</a></li>
+                    <li><a href="#features" class="nav-link">空間特色</a></li>
+                    <li><a href="#menu" class="nav-link">職人菜單</a></li>
+                    <li><a href="#rules" class="nav-link">入店守則</a></li>
+                    <li><a href="#visit" class="nav-link">門市資訊</a></li>
+                </ul>
+            </nav>
+            <button class="btn-primary open-modal-btn">線上預約席位</button>
+        </div>
+    </header>
+
+    <!-- 2. 首頁英雄區 -->
+    <section id="about" class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="hero-tag">Japandi 日式北歐風 ✕ 貓咪中途避風港</span>
+                <h1 class="hero-title">在暮光微醺時分，<br>讓肉墊撫平一整天的疲憊</h1>
+                <p class="hero-desc">
+                    專為都市忙碌心靈打造的人貓共生空間。享受在地職人烘焙咖啡與每日現做貓咪主題甜點，在溫暖木質調光影中，與待領養貓咪建立最溫柔的陪伴。
+                </p>
+                <div class="hero-btns">
+                    <button class="btn-primary open-modal-btn">立即線上預約</button>
+                    <a href="#rules" class="btn-secondary">查看入店守則</a>
+                </div>
+            </div>
+            <div>
+                <img src="./hero_cat_cafe.png" alt="暮光之爪日式北歐風人貓共生空間" class="hero-card-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. 品牌三大特色 -->
+    <section id="features" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">OUR PHILOSOPHY</span>
+                <h2 class="section-title">人貓和諧共生的深度體驗</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <img src="./cat_sanctuary.png" alt="貓咪獨立棲息與中途空間" class="feature-img">
+                    <h3 class="feature-title">生命中途站</h3>
+                    <p class="feature-desc">與在地動保組織合作，半數以上店員為待領養流浪貓。提供公開透明的領養諮詢，幫牠們找到一輩子的家。</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">🌿</span>
+                    <h3 class="feature-title">貓咪福祉至上</h3>
+                    <p class="feature-desc">不強迫接客、不抱重、不打擾睡眠。設有高處天空貓道與獨立 VIP 休息室，確保貓咪擁有絕對自主權。</p>
+                </div>
+                <div class="feature-card">
+                    <span class="feature-icon">☕</span>
+                    <h3 class="feature-title">精緻職人餐飲</h3>
+                    <p class="feature-desc">引進在地職人烘焙精品豆，專業甜點師每日現做貓咪主題下午茶，帶來老饕級的咖啡與甜點饗宴。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. 職人菜單與分類過濾 -->
+    <section id="menu" class="section-padding menu-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">ARTISAN MENU</span>
+                <h2 class="section-title">精選餐點與消費機制</h2>
+            </div>
+
+            <div class="tab-container">
+                <button class="tab-btn active" data-category="all">全部品項</button>
+                <button class="tab-btn" data-category="drinks">職人特調</button>
+                <button class="tab-btn" data-category="desserts">手作甜點</button>
+                <button class="tab-btn" data-category="food">貓咪輕食</button>
+            </div>
+
+            <div class="menu-grid" id="menuGrid">
+                <div class="menu-item" data-category="drinks">
+                    <div>
+                        <div class="menu-name">暮光經典拿鐵</div>
+                        <div class="menu-desc">附立體貓咪拉花，職人精品豆萃取</div>
+                    </div>
+                    <div class="menu-price">NT $180</div>
+                </div>
+                <div class="menu-item" data-category="drinks">
+                    <div>
+                        <div class="menu-name">靜岡抹茶貓掌歐蕾</div>
+                        <div class="menu-desc">嚴選靜岡抹茶，香濃順口</div>
+                    </div>
+                    <div class="menu-price">NT $190</div>
+                </div>
+                <div class="menu-item" data-category="drinks">
+                    <div>
+                        <div class="menu-name">微醺暮色</div>
+                        <div class="menu-desc">黑醋栗氣泡冰美式，酸甜特調</div>
+                    </div>
+                    <div class="menu-price">NT $170</div>
+                </div>
+                <div class="menu-item" data-category="desserts">
+                    <div>
+                        <div class="menu-name">踏踏焦糖布丁</div>
+                        <div class="menu-desc">可愛貓爪形狀，質地極致綿密</div>
+                    </div>
+                    <div class="menu-price">NT $140</div>
+                </div>
+                <div class="menu-item" data-category="desserts">
+                    <div>
+                        <div class="menu-name">肉墊草莓千層蛋糕</div>
+                        <div class="menu-desc">濃郁卡士達搭配新鮮草莓</div>
+                    </div>
+                    <div class="menu-price">NT $180</div>
+                </div>
+                <div class="menu-item" data-category="desserts">
+                    <div>
+                        <div class="menu-name">小黑貓 70% 生巧克力塔</div>
+                        <div class="menu-desc">苦甜大人味濃郁巧克力塔</div>
+                    </div>
+                    <div class="menu-price">NT $160</div>
+                </div>
+                <div class="menu-item" data-category="food">
+                    <div>
+                        <div class="menu-name">貓咪耳朵烤明太子起司軟法</div>
+                        <div class="menu-desc">鹹香明太子搭配特製軟法麵包</div>
+                    </div>
+                    <div class="menu-price">NT $200</div>
+                </div>
+                <div class="menu-item" data-category="food">
+                    <div>
+                        <div class="menu-name">舒肥雞肉輕盈溫沙拉</div>
+                        <div class="menu-desc">低脂高蛋白舒肥雞胸肉與新鮮生菜</div>
+                    </div>
+                    <div class="menu-price">NT $240</div>
+                </div>
+            </div>
+            <div style="margin-bottom: 24px; text-align: center;">
+                <img src="./cat_latte_dessert.png" alt="暮光經典拿鐵與踏踏焦糖布丁" style="width: 100%; max-height: 320px; object-fit: cover; border-radius: 16px; border: 4px solid #FFFFFF; box-shadow: var(--shadow-soft);">
+            </div>
+            <div class="menu-policy">
+                <strong>💡 消費指南：</strong>最低消費為每人一杯飲品 + NT $100 貓咪保育及環境清潔費（或最低消費金額滿 NT $350/人）。平日不限時，假日客滿限時 120 分鐘。
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. 入店規範 -->
+    <section id="rules" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">HOUSE RULES</span>
+                <h2 class="section-title">保護貓咪，也保護人類</h2>
+            </div>
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <div class="rule-number">1</div>
+                    <div class="rule-title">年齡限制</div>
+                    <div class="rule-desc">為維護環境安全，僅接待 12 歲以上的顧客入店。</div>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-number">2</div>
+                    <div class="rule-title">入店消毒</div>
+                    <div class="rule-desc">入內需更換店內專用消毒室內拖鞋，並澈底洗手消毒。</div>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-number">3</div>
+                    <div class="rule-title">溫柔相處</div>
+                    <div class="rule-desc">嚴禁強抱、拉尾巴或驚醒睡貓。拍照請關閉閃光燈。</div>
+                </div>
+                <div class="rule-card">
+                    <div class="rule-number">4</div>
+                    <div class="rule-title">禁止餵食</div>
+                    <div class="rule-desc">嚴禁餵食人類餐點（店內有販售限量貓咪凍乾包）。</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. 門市資訊與 Google 地圖 -->
+    <section id="visit" class="section-padding info-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle">LOCATION & ACCESS</span>
+                <h2 class="section-title">尋找暮光中的時光屋</h2>
+            </div>
+
+            <div class="info-grid">
+                <div>
+                    <div class="info-list">
+                        <div class="info-item">
+                            <span class="info-label">門市地址：</span>
+                            <span>台北市大安區青田街 100 號</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">預約電話：</span>
+                            <span>(02) 2345-6789</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">營業時間：</span>
+                            <span>週二至週日 11:30 - 21:00（20:00 最後點餐）</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">固定公休：</span>
+                            <span>每週一（貓咪健檢與店內大消毒日）</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">捷運指南：</span>
+                            <span>捷運東門站 5 號出口，步行約 8 分鐘</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">公車指南：</span>
+                            <span>搭至「金潮州街口」或「師大綜合大樓」站步行 5 分鐘</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">停車指引：</span>
+                            <span>汽車可停「青田立體停車場」，機車可於兩側停放</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-wrapper">
+                    <div class="map-iframe-container">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3615.003183592882!2d121.528352!3d25.029671!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a98319f3522f%3A0x2a14e91845701a5!2zMTA2MDI5IHRhaXBlaSBjaXR5LCBkYSdhbiBkaXN0cmljdCwgcWluZ3RpYW4gc3Q!5e0!3m2!1szh-TW!2stw!4v1710000000000!5m2!1szh-TW!2stw" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="暮光之爪地圖位置">
+                        </iframe>
+                    </div>
+                    <div class="map-actions">
+                        <a href="https://maps.google.com/?q=台北市大安區青田街100號" target="_blank" rel="noopener noreferrer" class="map-btn">
+                            📍 在 Google 地圖開啟
+                        </a>
+                        <a href="https://www.google.com/maps/dir/?api=1&destination=台北市大安區青田街100號" target="_blank" rel="noopener noreferrer" class="map-btn">
+                            🧭 開始規劃路線
+                        </a>
+                    </div>
+                </div>
+
+                <div class="reservation-cta-box">
+                    <h3>席位有限 ‧ 建議提前線上預約</h3>
+                    <p>為了確保每一位客人與貓咪都能享有高舒適品質，全面建議採取線上預約制。</p>
+                    <button class="btn-primary open-modal-btn" style="background-color: var(--color-wood); border-color: var(--color-wood); color: var(--color-twilight); font-weight: 700;">開啟線上預約系統</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. 線上預約 Modal 彈窗 -->
+    <div class="modal-backdrop" id="reservationModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <h3 class="modal-title">線上預約席位</h3>
+            <p style="font-size: 0.85rem; color: var(--color-muted); margin-bottom: 20px;">請填寫您的預約資訊，我們將為您保留專屬空間。</p>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="bookName">預約人姓名 *</label>
+                    <input type="text" id="bookName" class="form-control" placeholder="請輸入姓名" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookPhone">聯絡電話 *</label>
+                    <input type="tel" id="bookPhone" class="form-control" placeholder="0912-345-678" inputmode="tel" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookDate">預約日期 *</label>
+                    <input type="date" id="bookDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookTime">預約時段 *</label>
+                    <select id="bookTime" class="form-control" required>
+                        <option value="">請選擇時段</option>
+                        <option value="12:00">12:00 - 14:00 (午餐時段)</option>
+                        <option value="14:30">14:30 - 16:30 (下午茶時段)</option>
+                        <option value="17:00">17:00 - 19:00 (夕陽暮光時段)</option>
+                        <option value="19:00">19:00 - 21:00 (晚間放鬆時段)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bookGuests">同行人數 *</label>
+                    <select id="bookGuests" class="form-control" required>
+                        <option value="1">1 位（個人獨處）</option>
+                        <option value="2" selected>2 位（溫馨同行）</option>
+                        <option value="3">3 位</option>
+                        <option value="4">4 位（小組聚會）</option>
+                    </select>
+                </div>
+                <div class="form-checkbox">
+                    <input type="checkbox" id="ruleCheck" required>
+                    <label for="ruleCheck">我已閱讀並同意所有同行者均已年滿 12 歲，且遵守「入店相處守則」。</label>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; margin-top: 20px;">確認送出預約</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 8. 手機端 Sticky Bottom Bar -->
+    <div class="mobile-sticky-bar">
+        <a href="https://maps.google.com/?q=台北市大安區青田街100號" target="_blank" class="btn-sticky btn-sticky-secondary">
+            📍 開啟導航
+        </a>
+        <button class="btn-sticky btn-sticky-primary open-modal-btn">
+            🐾 線上預約
+        </button>
+    </div>
+
+    <!-- 9. 返回頂部按鈕 -->
+    <button class="back-to-top" id="backToTopBtn" aria-label="返回頁首">↑</button>
+
+    <!-- 10. 頁尾 -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 暮光之爪 ‧ 貓咪時光屋 Twilight Paws Café. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- 11. JavaScript 互動指令腳本 -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- A. 行動端選單開關 ---
+            const mobileToggle = document.getElementById('mobileToggle');
+            const navList = document.getElementById('navList');
+
+            if (mobileToggle && navList) {
+                mobileToggle.addEventListener('click', () => {
+                    navList.classList.toggle('active');
+                });
+
+                document.querySelectorAll('.nav-link').forEach(link => {
+                    link.addEventListener('click', () => {
+                        navList.classList.remove('active');
+                    });
+                });
+            }
+
+            // --- B. 菜單分類標籤過濾功能 ---
+            const tabBtns = document.querySelectorAll('.tab-btn');
+            const menuItems = document.querySelectorAll('.menu-item');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const category = btn.getAttribute('data-category');
+
+                    menuItems.forEach(item => {
+                        if (category === 'all' || item.getAttribute('data-category') === category) {
+                            item.classList.remove('hidden');
+                        } else {
+                            item.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // --- C. 線上預約 Modal 彈窗控制 ---
+            const modal = document.getElementById('reservationModal');
+            const openModalBtns = document.querySelectorAll('.open-modal-btn');
+            const modalClose = document.getElementById('modalClose');
+            const bookingForm = document.getElementById('bookingForm');
+
+            openModalBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    modal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    const tomorrow = new Date();
+                    tomorrow.setDate(tomorrow.getDate() + 1);
+                    document.getElementById('bookDate').value = tomorrow.toISOString().split('T')[0];
+                });
+            });
+
+            const closeModal = () => {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            };
+            if (modalClose) modalClose.addEventListener('click', closeModal);
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal();
+            });
+
+            if (bookingForm) {
+                bookingForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const name = document.getElementById('bookName').value;
+                    const date = document.getElementById('bookDate').value;
+                    const time = document.getElementById('bookTime').value;
+                    const guests = document.getElementById('bookGuests').value;
+
+                    const bookingCode = 'TP' + Math.floor(100000 + Math.random() * 900000);
+
+                    alert(`🎉 預約成功！\n\n感謝 ${name} 閣下，我們已為您預留席位：\n📅 日期：${date} ${time}\n👥 人數：${guests} 位\n🎫 預約代碼：${bookingCode}\n\n提醒您：當天請憑預約代碼準時入店，貓咪們期待您的到來！`);
+
+                    bookingForm.reset();
+                    closeModal();
+                });
+            }
+
+            // --- D. 滾動監聽與返回頂部 ---
+            const backToTopBtn = document.getElementById('backToTopBtn');
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            window.addEventListener('scroll', () => {
+                const scrollY = window.pageYOffset;
+
+                if (scrollY > 300) {
+                    backToTopBtn.classList.add('visible');
+                } else {
+                    backToTopBtn.classList.remove('visible');
+                }
+
+                sections.forEach(current => {
+                    const sectionHeight = current.offsetHeight;
+                    const sectionTop = current.offsetTop - 120;
+                    const sectionId = current.getAttribute('id');
+
+                    if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === `#${sectionId}`) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            });
+
+            if (backToTopBtn) {
+                backToTopBtn.addEventListener('click', () => {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                });
+            }
+        });
+    </script>
+</body>
+</html>
